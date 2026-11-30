@@ -2,6 +2,9 @@
 name: Despliegue y Rollback - CD
 
 on:
+  push:
+    branches:
+      - feature/examen-final
   workflow_dispatch:
 
 jobs:
