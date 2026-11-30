@@ -1,0 +1,12 @@
+
+# Imagen base con Java 21
+FROM eclipse-temurin:21-jre
+
+# Directorio de trabajo
+WORKDIR /app
+
+# Copiar la aplicación compilada
+COPY target/pruebas-automatizadas-1.0-SNAPSHOT.jar app.jar
+
+# Ejecutar la aplicación
+ENTRYPOINT ["java", "-cp", "app.jar", "cl.iplacex.App"]
