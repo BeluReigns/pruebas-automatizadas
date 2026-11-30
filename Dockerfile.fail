@@ -1,0 +1,6 @@
+
+# Imagen de prueba que simula una versión defectuosa
+FROM alpine:3.20
+
+# Devuelve un resultado incorrecto intencionalmente
+ENTRYPOINT ["echo", "Resultado: ERROR"]

@@ -1,0 +1,42 @@
+
+name: Despliegue y Rollback - CD
+
+on:
+  push:
+    branches:
+      - feature/examen-final
+  workflow_dispatch:
+
+jobs:
+  deployment:
+    name: Desplegar y validar calculadora
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compilar y ejecutar pruebas
+        run: mvn --batch-mode clean verify
+
+      - name: Construir imagen Docker
+        run: docker build -f Dockerfile.deploy -t calculadora:v1 .
+
+      - name: Preparar versiones
+        run: |
+          docker tag calculadora:v1 calculadora:stable
+          docker tag calculadora:v1 calculadora:candidate
+
+      - name: Desplegar y ejecutar pruebas de aceptación
+        run: bash scripts/deploy.sh
+
+      - name: Guardar información del despliegue
+        if: always()
+        run: docker image ls calculadora
